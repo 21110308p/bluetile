@@ -1,0 +1,20 @@
+# Render Blueprint — Tail Words Discord Bot
+# https://render.com/docs/blueprint-spec
+# After pushing this repo to GitHub, go to:
+#   Render Dashboard → New → Blueprint → select this repository
+# Then set the BOT_TOKEN environment variable in the service settings.
+
+services:
+  - type: web
+    name: tail-words-bot
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    plan: free
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: PYTHON_VERSION
+        value: "3.11.9"
